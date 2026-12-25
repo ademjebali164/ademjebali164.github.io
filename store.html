@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Store</title>
+  <link rel="stylesheet" href="css/bulma.min.css">
+  <link rel="stylesheet" href="css/store.css">
+</head>
+<body class="has-navbar-fixed-top">
+  <nav class="navbar is-dark is-fixed-top" aria-label="navigation">
+    <div class="container">
+      <div class="navbar-brand">
+        <a class="navbar-item has-text-weight-bold" href="#top">Game Store</a>
+        <button class="navbar-burger button is-dark" aria-label="menu" aria-expanded="false"><span></span><span></span><span></span><span></span></button>
+      </div>
+      <div class="navbar-menu">
+        <div class="navbar-end">
+          <a class="navbar-item" href="#jeux">Jeux</a>
+          <a class="navbar-item" href="#panier">Panier <span class="tag is-warning ml-2 cart-count">0</span></a>
+          <a class="navbar-item" href="#commande">Commande</a>
+          <a class="navbar-item" href="index.html">Portfolio</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <header class="hero promo" id="top">
+    <div class="hero-body has-text-centered">
+      <h1 class="title is-2 promo__title">Soldes de fin d’année</h1>
+      <p class="subtitle promo__text">Jusqu’à 90 % de remise sur une sélection de jeux</p>
+      <div class="promo__badges">
+        <img class="promo__badge" src="images/30.jpg" alt="Remise de 30 %">
+        <img class="promo__badge" src="images/50.jpg" alt="Remise de 50 %">
+        <img class="promo__badge" src="images/70.jpg" alt="Remise de 70 %">
+        <img class="promo__badge" src="images/90.jpg" alt="Remise de 90 %">
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="section" id="jeux">
+      <div class="container">
+        <h2 class="title is-3 section-title">Nos jeux</h2>
+        <div class="columns is-multiline is-mobile products"></div>
+      </div>
+    </section>
+    <section class="section" id="panier">
+      <div class="container">
+        <h2 class="title is-3 section-title">Panier</h2>
+        <div class="box">
+          <ul class="cart"></ul>
+          <p class="cart__empty">Votre panier est vide.</p>
+          <p class="title is-5 mt-4">Total : <span class="cart__total">0.00</span> DT</p>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="commande">
+      <div class="container">
+        <h2 class="title is-3 section-title">Commande</h2>
+        <form class="box checkout">
+          <div class="field">
+            <label class="label" for="nom">Nom complet</label>
+            <div class="control">
+              <input class="input" type="text" id="nom" name="nom" autocomplete="name" required>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="email">E-mail</label>
+            <div class="control">
+              <input class="input" type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="tel">Téléphone</label>
+            <div class="control">
+              <input class="input" type="tel" id="tel" name="tel" pattern="[0-9]{8}" title="8 chiffres" required>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="adresse">Adresse</label>
+            <div class="control">
+              <input class="input" type="text" id="adresse" name="adresse" autocomplete="street-address" required>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="paiement">Paiement</label>
+            <div class="control">
+              <div class="select is-fullwidth">
+                <select id="paiement">
+                  <option>À la livraison</option>
+                  <option>Carte bancaire à la livraison</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <button class="button is-warning is-fullwidth" type="submit">Confirmer la commande</button>
+          <p class="notification mt-4 is-hidden checkout__message" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <template class="product-template">
+    <div class="column is-half-mobile is-one-third-tablet is-one-quarter-desktop">
+      <article class="card product">
+        <img class="product__image" alt="">
+        <span class="tag is-danger product__discount"></span>
+        <div class="card-content">
+          <h3 class="product__name"></h3>
+          <p class="product__platform"></p>
+          <p><del class="product__old"></del> <strong class="product__price"></strong></p>
+        </div>
+        <footer class="card-footer">
+          <button class="button is-ghost card-footer-item product__add" type="button">Ajouter</button>
+        </footer>
+      </article>
+    </div>
+  </template>
+  <footer class="footer has-text-centered">
+    <p>© 2026 Adem Jebali</p>
+  </footer>
+  <script src="js/menu.js"></script>
+  <script src="js/store.js"></script>
+</body>
+</html>

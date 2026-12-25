@@ -1,0 +1,70 @@
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 3.25rem;
+}
+
+.promo {
+  background: rgb(5, 6, 71);
+}
+
+.promo__title,
+.promo__text {
+  color: white;
+}
+
+.promo__badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.promo__badge {
+  width: 6rem;
+  height: 4rem;
+  object-fit: contain;
+  background: white;
+  border-radius: 0.5rem;
+}
+
+.product {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.product__image {
+  width: 100%;
+  height: 12rem;
+  padding: 0.5rem;
+  object-fit: contain;
+}
+
+.product__discount {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.product .card-content {
+  flex: 1;
+  padding: 0.75rem;
+}
+
+.product__name {
+  font-weight: 700;
+}
+
+.cart__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0;
+}
+
+@media (min-width: 769px) {
+  .product__image {
+    height: 18rem;
+  }
+}
